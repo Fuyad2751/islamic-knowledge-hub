@@ -575,8 +575,16 @@ function updateAllCounters() {
 }
 
 function animateSingleCounter(counter, target) {
-    const currentText = counter.textContent.replace(/,/g, '');
+    if (!counter) return;
+    
+    const currentText = counter.textContent.replace(/[,+]/g, '');
     const current = parseFloat(currentText) || 0;
+    
+    if (isNaN(target) || target === undefined) {
+        counter.textContent = '0';
+        return;
+    }
+    
     const isDecimal = target % 1 !== 0;
     const duration = 1000;
     const startTime = performance.now();
