@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ইসলামিক জ্ঞানভাণ্ডার - কুরআন, হাদিস, দোয়া, মাসআলা ও ইসলামিক বইয়ের নির্ভরযোগ্য সংগ্রহ">
+    <meta name="keywords" content="ইসলামিক, কুরআন, হাদিস, দোয়া, মাসআলা, ইসলামিক বই, পিডিএফ, বাংলা">
+    <meta name="author" content="Islamic Knowledge Hub">
+    <meta name="theme-color" content="#1a6b3c">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ইসলামিক জ্ঞানভাণ্ডার | Islamic Knowledge Hub">
+    <meta property="og:description" content="কুরআন, হাদিস, দোয়া ও ইসলামিক বইয়ের নির্ভরযোগ্য সংগ্রহ">
+    <meta property="og:type" content="website">
+    
+    <title>ইসলামিক জ্ঞানভাণ্ডার | Islamic Knowledge Hub</title>
+    
+    <!-- Preload Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============ PAGE LOADER ============ -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-ring">
+                <div class="loader-ring-inner"></div>
+            </div>
+            <p class="loader-text">ইসলামিক জ্ঞানভাণ্ডার</p>
+            <div class="loader-progress">
+                <div class="loader-progress-bar" id="loaderProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container top-bar-inner">
+                <div class="top-bar-left">
+                    <span><i class="fas fa-phone"></i> +৮৮০ ১৭০০-০০০০০০</span>
+                    <span class="separator">|</span>
+                    <span><i class="fas fa-envelope"></i> contact@islamicknowledge.com</span>
+                </div>
+                <div class="top-bar-right">
+                    <span id="hijriDate" class="hijri-date"></span>
+                    <span class="separator">|</span>
+                    <span id="prayerTime" class="prayer-time"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <nav class="navbar" id="navbar">
+            <div class="container nav-container">
+                <a href="#" class="nav-logo">
+                    <div class="logo-icon-wrapper">
+                        <span class="logo-icon">🕌</span>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">ইসলামিক জ্ঞানভাণ্ডার</span>
+                        <span class="logo-subtitle">Islamic Knowledge Hub</span>
+                    </div>
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="#home" class="nav-link active"><i class="fas fa-home"></i> হোম</a></li>
+                    <li class="nav-item"><a href="#categories" class="nav-link"><i class="fas fa-th-large"></i> বিষয়সমূহ</a></li>
+                    <li class="nav-item"><a href="#library" class="nav-link"><i class="fas fa-book"></i> লাইব্রেরি</a></li>
+                    <li class="nav-item"><a href="#features" class="nav-link"><i class="fas fa-star"></i> ফিচার</a></li>
+                    <li class="nav-item"><a href="#stats" class="nav-link"><i class="fas fa-chart-bar"></i> পরিসংখ্যান</a></li>
+                    <li class="nav-item"><a href="#testimonials" class="nav-link"><i class="fas fa-comments"></i> মতামত</a></li>
+                    <li class="nav-item"><a href="#faq" class="nav-link"><i class="fas fa-question-circle"></i> প্রশ্নোত্তর</a></li>
+                    <li class="nav-item"><a href="#contact-section" class="nav-link"><i class="fas fa-envelope"></i> যোগাযোগ</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="icon-btn" id="searchBtn" title="খুঁজুন"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn" id="darkModeToggle" title="ডার্ক/লাইট"><i class="fas fa-moon"></i></button>
+                    <button class="hamburger" id="hamburger" aria-label="মেনু">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-inner">
+                <div class="search-box">
+                    <i class="fas fa-search search-box-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="কি খুঁজতে চান? (কুরআন, হাদিস, দোয়া, মাসআলা...)">
+                    <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions">
+                    <span>জনপ্রিয় খোঁজ:</span>
+                    <button class="suggestion-tag">কুরআন</button>
+                    <button class="suggestion-tag">নামাজের দোয়া</button>
+                    <button class="suggestion-tag">বুখারী</button>
+                    <button class="suggestion-tag">মাসআলা</button>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-pattern-layer"></div>
+            <div class="hero-gradient-layer"></div>
+            <div class="hero-particles" id="heroParticles"></div>
+        </div>
+        
+        <div class="container hero-content" data-aos="fade-up">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> নির্ভরযোগ্য ইসলামিক জ্ঞানের ভাণ্ডার
+            </div>
+            <div class="hero-bismillah arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h1 class="hero-title">
+                <span class="title-line">ইসলামিক জ্ঞানভাণ্ডারে</span>
+                <span class="title-line gold-text">আপনাকে স্বাগতম</span>
+            </h1>
+            <p class="hero-description">
+                কুরআন, হাদিস, দোয়া-দরুদ, মাসআলা-মাসায়েল ও ইসলামিক বইয়ের এক সমৃদ্ধ সংগ্রহ। 
+                বিশুদ্ধ জ্ঞান সহজেই পড়ুন, ডাউনলোড করুন এবং শেয়ার করুন।
+            </p>
+            <div class="hero-buttons">
+                <a href="#categories" class="btn btn-primary btn-lg">
+                    <i class="fas fa-book-open"></i> পড়া শুরু করুন
+                    <span class="btn-ripple"></span>
+                </a>
+                <a href="#library" class="btn btn-outline btn-lg">
+                    <i class="fas fa-download"></i> পিডিএফ লাইব্রেরি
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-number" data-count="500">0</span><span>+</span>
+                    <span class="stat-label">পিডিএফ</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" data-count="50">0</span><span>+</span>
+                    <span class="stat-label">ক্যাটাগরি</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number" data-count="10000">0</span><span>+</span>
+                    <span class="stat-label">পাঠক</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll-indicator">
+            <span>নিচে স্ক্রল করুন</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ============ CATEGORIES SECTION ============ -->
+    <section class="section categories" id="categories">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">বিষয়ভিত্তিক সংগ্রহ</span>
+                <h2 class="section-title">আমাদের বিষয়সমূহ</h2>
+                <p class="section-subtitle">আপনার প্রয়োজনীয় বিষয় নির্বাচন করে জ্ঞান অর্জন শুরু করুন</p>
+            </div>
+            <div class="category-grid" id="categoryGrid" data-aos="fade-up" data-aos-delay="200"></div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURES SECTION ============ -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">কেন আমরা সেরা</span>
+                <h2 class="section-title">আমাদের বিশেষ ফিচারসমূহ</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>বিশুদ্ধ কন্টেন্ট</h3>
+                    <p>আলেমদের দ্বারা যাচাইকৃত নির্ভরযোগ্য তথ্য</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i class="fas fa-download"></i></div>
+                    <h3>ফ্রি ডাউনলোড</h3>
+                    <p>সকল পিডিএফ সম্পূর্ণ বিনামূল্যে ডাউনলোড</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>মোবাইল ফ্রেন্ডলি</h3>
+                    <p>স্মার্টফোন ও ট্যাবলেটে সুন্দরভাবে ব্যবহার</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i class="fas fa-search"></i></div>
+                    <h3>সহজ সার্চ</h3>
+                    <p>প্রয়োজনীয় বিষয় সহজেই খুঁজে বের করুন</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS SECTION ============ -->
+    <section class="section stats-section" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+                    <span class="stat-icon">📚</span>
+                    <span class="stat-value" data-count="500">0</span><span class="stat-plus">+</span>
+                    <span class="stat-desc">পিডিএফ</span>
+                </div>
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+                    <span class="stat-icon">📂</span>
+                    <span class="stat-value" data-count="50">0</span><span class="stat-plus">+</span>
+                    <span class="stat-desc">ক্যাটাগরি</span>
+                </div>
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-value" data-count="10000">0</span><span class="stat-plus">+</span>
+                    <span class="stat-desc">পাঠক</span>
+                </div>
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" data-count="4.9">0</span>
+                    <span class="stat-desc">রেটিং</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LIBRARY SECTION ============ -->
+    <section class="section library" id="library">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">পিডিএফ সংগ্রহ</span>
+                <h2 class="section-title">ইসলামিক লাইব্রেরি</h2>
+                <p class="section-subtitle">সকল পিডিএফ এক জায়গায়, সহজেই খুঁজুন ও ডাউনলোড করুন</p>
+            </div>
+            
+            <div class="library-toolbar" data-aos="fade-up">
+                <div class="filter-buttons" id="filterButtons">
+                    <button class="filter-btn active" data-filter="all">সব</button>
+                    <button class="filter-btn" data-filter="quran">কুরআন</button>
+                    <button class="filter-btn" data-filter="hadith">হাদিস</button>
+                    <button class="filter-btn" data-filter="dua">দোয়া</button>
+                    <button class="filter-btn" data-filter="masala">মাসআলা</button>
+                    <button class="filter-btn" data-filter="book">বই</button>
+                </div>
+                <div class="library-sort">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">নতুন প্রথমে</option>
+                        <option value="oldest">পুরাতন প্রথমে</option>
+                        <option value="name-asc">নাম (অ-আ)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pdf-grid" id="pdfGrid" data-aos="fade-up" data-aos-delay="200"></div>
+            
+            <div class="load-more-wrapper" id="loadMoreWrapper">
+                <button class="btn btn-outline" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> আরও দেখুন
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">ব্যবহারকারীদের মতামত</span>
+                <h2 class="section-title">পাঠকরা যা বলছেন</h2>
+            </div>
+            <div class="testimonial-slider" data-aos="fade-up">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p>"আলহামদুলিল্লাহ! খুবই উপকারী একটি সাইট। এখান থেকে নামাজের দোয়া ডাউনলোড করে অনেক উপকৃত হয়েছি।"</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👤</span>
+                        <div>
+                            <strong>আব্দুল্লাহ আল মামুন</strong>
+                            <small>শিক্ষক</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p>"মাশাআল্লাহ! কুরআন ও হাদিসের বিশুদ্ধ অনুবাদ পেয়ে খুব ভালো লাগছে। আল্লাহ আপনাদের উত্তম প্রতিদান দিন।"</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👤</span>
+                        <div>
+                            <strong>আয়েশা সিদ্দিকা</strong>
+                            <small>গৃহিণী</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p>"সাইটটি খুব সুন্দর ও প্রফেশনাল। সহজেই যেকোনো পিডিএফ খুঁজে পাওয়া যায়। জাযাকাল্লাহু খাইরান।"</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👤</span>
+                        <div>
+                            <strong>রফিকুল ইসলাম</strong>
+                            <small>সফটওয়্যার ইঞ্জিনিয়ার</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ SECTION ============ -->
+    <section class="section faq" id="faq">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">সচরাচর জিজ্ঞাসা</span>
+                <h2 class="section-title">প্রশ্নোত্তর</h2>
+            </div>
+            <div class="faq-list" data-aos="fade-up">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        পিডিএফ ডাউনলোড করতে কি রেজিস্ট্রেশন প্রয়োজন?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>না, সকল পিডিএফ সম্পূর্ণ বিনামূল্যে এবং রেজিস্ট্রেশন ছাড়াই ডাউনলোড করা যায়।</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        পিডিএফগুলো কি নির্ভরযোগ্য?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>জি, সকল কন্টেন্ট অভিজ্ঞ আলেম ও গবেষকদের দ্বারা যাচাইকৃত। আমরা সঠিক তথ্য প্রদানে প্রতিশ্রুতিবদ্ধ।</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        আমি কিভাবে নতুন পিডিএফ যোগ করতে পারি?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>নতুন পিডিএফ যোগ করতে অ্যাডমিন প্যানেল ব্যবহার করা হয়। আপনি যোগাযোগ ফর্মের মাধ্যমে আমাদের জানাতে পারেন।</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        মোবাইলে কিভাবে পড়বো?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>আমাদের সাইট সম্পূর্ণ মোবাইল ফ্রেন্ডলি। যেকোনো স্মার্টফোন বা ট্যাবলেট থেকে সহজেই পড়তে পারবেন।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="section newsletter" id="newsletter">
+        <div class="container">
+            <div class="newsletter-card" data-aos="fade-up">
+                <div class="newsletter-content">
+                    <h2>নতুন পিডিএফ আপডেট পেতে যুক্ত থাকুন</h2>
+                    <p>সর্বশেষ আপডেট ও নতুন পিডিএফ সম্পর্কে ইমেইল নোটিফিকেশন পান</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="আপনার ইমেইল লিখুন" required>
+                    <button type="submit" class="btn btn-primary">সাবস্ক্রাইব</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section class="section contact" id="contact-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">যোগাযোগ</span>
+                <h2 class="section-title">আমাদের সাথে যোগাযোগ করুন</h2>
+                <p class="section-subtitle">আপনার মতামত, পরামর্শ বা প্রশ্ন জানাতে নিচের ফর্মটি ব্যবহার করুন</p>
+            </div>
+            <div class="contact-grid" data-aos="fade-up">
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>ঠিকানা</h4>
+                        <p>ধানমন্ডি, ঢাকা-১২০৫, বাংলাদেশ</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>ফোন</h4>
+                        <p>+৮৮০ ১৭০০-০০০০০০</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>ইমেইল</h4>
+                        <p>contact@islamicknowledge.com</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <input type="text" placeholder="আপনার নাম *" required>
+                        <input type="email" placeholder="ইমেইল *" required>
+                    </div>
+                    <input type="text" placeholder="বিষয়">
+                    <textarea rows="5" placeholder="আপনার বার্তা লিখুন... *" required></textarea>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> পাঠান
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ UPLOAD SECTION (HIDDEN) ============ -->
+    <section class="section upload-section hidden" id="upload">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">অ্যাডমিন</span>
+                <h2 class="section-title">পিডিএফ আপলোড</h2>
+                <p class="section-subtitle">নতুন ইসলামিক পিডিএফ যুক্ত করুন</p>
+            </div>
+            <div class="upload-card">
+                <form id="uploadForm" class="upload-form">
+                    <div class="form-group">
+                        <label for="pdfTitle">পিডিএফ-এর শিরোনাম *</label>
+                        <input type="text" id="pdfTitle" placeholder="যেমন: নামাজের দোয়া সমূহ" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pdfCategory">ক্যাটাগরি *</label>
+                            <select id="pdfCategory" required>
+                                <option value="">-- নির্বাচন করুন --</option>
+                                <option value="quran">কুরআন</option>
+                                <option value="hadith">হাদিস</option>
+                                <option value="dua">দোয়া</option>
+                                <option value="masala">মাসআলা</option>
+                                <option value="book">ইসলামিক বই</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdfAuthor">লেখক</label>
+                            <input type="text" id="pdfAuthor" placeholder="লেখকের নাম">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdfDescription">বর্ণনা</label>
+                        <textarea id="pdfDescription" rows="3" placeholder="পিডিএফ সম্পর্কে সংক্ষিপ্ত বর্ণনা"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdfFile">পিডিএফ ফাইল *</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>পিডিএফ ফাইল ড্রাগ করুন অথবা ক্লিক করে সিলেক্ট করুন</p>
+                            <span>সর্বোচ্চ ১০ এমবি, শুধুমাত্র PDF</span>
+                            <input type="file" id="pdfFile" accept=".pdf" hidden>
+                        </div>
+                        <div class="file-info" id="fileInfo"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-upload"></i> আপলোড করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span>🕌</span>
+                        <h3>ইসলামিক জ্ঞানভাণ্ডার</h3>
+                    </div>
+                    <p>কুরআন, হাদিস, দোয়া ও ইসলামিক জ্ঞানের নির্ভরযোগ্য অনলাইন ভাণ্ডার।</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>গুরুত্বপূর্ণ লিংক</h4>
+                    <ul>
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#library">লাইব্রেরি</a></li>
+                        <li><a href="#categories">বিষয়সমূহ</a></li>
+                        <li><a href="#faq">প্রশ্নোত্তর</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>জনপ্রিয় ক্যাটাগরি</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('quran')">কুরআন</a></li>
+                        <li><a href="#" onclick="filterByCategory('hadith')">হাদিস</a></li>
+                        <li><a href="#" onclick="filterByCategory('dua')">দোয়া</a></li>
+                        <li><a href="#" onclick="filterByCategory('masala')">মাসআলা</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>সহায়তা</h4>
+                    <ul>
+                        <li><a href="#contact-section">যোগাযোগ</a></li>
+                        <li><a href="#faq">প্রশ্নোত্তর</a></li>
+                        <li><a href="#">গোপনীয়তা নীতি</a></li>
+                        <li><a href="#">শর্তাবলী</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© ২০২৪ ইসলামিক জ্ঞানভাণ্ডার | সমস্ত অধিকার সংরক্ষিত</p>
+                <p>মেড উইথ <span style="color: #e74c3c;">❤️</span> ফর দ্য উম্মাহ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ ADMIN ACCESS ============ -->
+    <div class="admin-access">
+        <button class="admin-trigger" id="adminTrigger" title="অ্যাডমিন">
+            <i class="fas fa-user-shield"></i>
+        </button>
+    </div>
+
+    <!-- ============ ADMIN MODAL ============ -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-card">
+            <button class="modal-close" id="adminModalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="modal-icon">🔐</span>
+                <h3>অ্যাডমিন লগইন</h3>
+                <p>শুধুমাত্র অনুমোদিত ব্যক্তির জন্য</p>
+            </div>
+            <form id="adminLoginForm" class="admin-form">
+                <div class="form-group">
+                    <label for="adminPassword">পাসওয়ার্ড</label>
+                    <div class="password-field">
+                        <input type="password" id="adminPassword" placeholder="পাসওয়ার্ড লিখুন" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-lock-open"></i> লগইন
+                </button>
+            </form>
+            <div class="login-error" id="loginError"></div>
+        </div>
+    </div>
+
+    <!-- ============ SCROLL TO TOP ============ -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ============ TOAST CONTAINER ============ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
